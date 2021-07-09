@@ -314,6 +314,7 @@ class ProjectItemBinder : BaseItemBindingBinder<ItemProjectListBinding, ProjectL
 ```
 
 如此，整个页面的编写工作就结束了，运行效果
+
 ![viewpager](https://github.com/runnchild/Feature/blob/develop/list/viewpager.gif)
 ![list](https://github.com/runnchild/Feature/blob/develop/list/list.gif)
 
