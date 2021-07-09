@@ -8,7 +8,7 @@
   如此的话是否还要有CommonListActivity/Fragment/Dialog？CommonListActivity该继承BaseListActivity还是CommonActivity？
 - 多层继承;
 
-[解决方案](../Ability)： 采用横向扩展方式代替纵向扩展
+[解决方案](../wiki/Ability)： 采用横向扩展方式代替纵向扩展
 
 > 添加依赖
 
@@ -30,7 +30,7 @@ implementation "com.github.runnchild.Feature:adaptercompat:$latest_version"
 
 以demo中首页为例，看下如何优雅实现这个页面：
 
-![首页](../List/list.png)
+![首页](../wiki/List/list.png)
 > 1.页面解析：
 
 1. 顶部用ViewPager2实现的轮播图；
@@ -315,8 +315,8 @@ class ProjectItemBinder : BaseItemBindingBinder<ItemProjectListBinding, ProjectL
 
 如此，整个页面的编写工作就结束了，运行效果
 
-![viewpager](../List/viewpager.gif)
-![list](../List/list.gif)
+![viewpager](../wiki/List/viewpager.gif)
+![list](../wiki/List/list.gif)
 
 ## 进阶用法(以ListAbility为例，Pager类似)
 
@@ -362,7 +362,7 @@ class ProjectItemBinder : BaseItemBindingBinder<ItemProjectListBinding, ProjectL
 
 + providerAdapter(): 若无特殊要求，可不必编写Adapter，ability会使用友好支持多类型的BaseBinderAdapter。
 + autoRefresh()：进入页面是否立即请求数据，返回false进入页面后需要择时调用viewModel.refresh()请求数据。
-+ [setupEmptyView(EmptyBuilder)](../EmptyView): 当（接口/网络引起的）数据为空时，此方法会被调用，可设置EmptyBuilder来实现页面的空页面样式；
++ [setupEmptyView(EmptyBuilder)](../wiki/EmptyView): 当（接口/网络引起的）数据为空时，此方法会被调用，可设置EmptyBuilder来实现页面的空页面样式；
 + providerEmptyView(Context): 若不使用内置的EmptyView，可返回自定义的空页面；
 + decorationBuilder()：列表装饰，一般用于设置item间隔；
 
