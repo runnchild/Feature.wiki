@@ -1,7 +1,7 @@
 # Ability
 
 为优化项目中可能存在的多种不同类型页面（Activity/Fragment/Dialog）需要相似功能（如列表刷新分页功能）
-而造成的需要编写重复代码和可能引起的多级继承造成可读性差和维护成本高问题，比如list中例举的[几个问题](../../list/readme.md)
+而造成的需要编写重复代码和可能引起的多级继承造成可读性差和维护成本高问题，比如list中例举的[几个问题](ListAbility-PagerAbility)
 
 本库尝试使用横向扩展的方式优化这些问题，其实方法很简单，利用lifecycle向Activity/Fragment中注册生命周期监听，并在对应生命周期 方法执行时做相关操作。
 
@@ -76,5 +76,5 @@ class BindingAbility<B : ViewBinding> : IAbility {
 
 1. [ListAbility/PagerAbility](../../list/readme.md)：带刷新和分页加载、空数据时显示空页面的列表/ViewPager2能力;
 2. [AbsProgressAbility](): 页面在耗时操作时显示进度弹窗，完成后关闭弹窗;
-3. [ToolbarAbility](../../toolbar/readme.md)：让页面拥有简约Toolbar的能力;
+3. [ToolbarAbility](PsnToolbar)：让页面拥有简约Toolbar的能力;
 4. 其他可自行扩展
