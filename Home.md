@@ -1,82 +1,78 @@
-# Base
+# Feature [![](https://jitpack.io/v/runnchild/Feature.svg)](https://jitpack.io/#runnchild/Feature)
 
 ## 一、简介
 
-Base部分主要包含Activity、Fragment、DialogFragment三种页面页面类型做基本封装，包括ViewModel的创建、ViewBinding的绑定、Ability的维护等。
-除此之外没有做更多的事情，保证开发的原汁原味。
+这是我见过的可能最简洁，最轻量的MVVM框架。拒绝复杂的、冗余的、过度的Base设计，不为封装而封装，让开发回归他应有的样子。
 
-先看看页面的基本使用：
+特色：
 
-1. 创建Fragment/Activity/DialogFragment继承BaseFragment/Activity/DialogFragment，以Fragment为例：
++ 1.遵循Google推荐的开发原则：
+    - 分离关注点，Activity/Fragment仅包含处理界面和交互逻辑。
+    - Model驱动界面，数据不受应用生命周期影响，UI由数据驱动。
++ 2.数据源获取与缓存。可以选择数据源获取的方式为网络或者本地缓存，并可缓存此次数据以供下次使用。
++ 3.公开的网络状态。轻松管理每个请求的状态，请求状态分为加载中、加载成功、加载失败（包含业务失败/请求失败）
++ 4.(Ability)热插拔式扩展能力。使用横向扩展的方式代替纵向（继承）扩展，只在需要时引用，不需要时不会给页面增加一行无关代码。
+    - (ListAbility)
+      新颖的RecyclerView/ViewPager2的使用体验，支持空页面显示、刷新和分页加载功能，单个/多个ItemType简单地无差别使用，并且可以忘了Adapter。
+    - (ProgressAbility)让页面显示加载进度弹窗的能力（如在耗时操作时显示，结束后关闭的加载弹窗）。
+    - (ToolbarAbility)让页面拥有简约的Toolbar的能力。
+    - 其他可由开发者根据业务需求自行扩展。
++ 5.DataBinding/ViewBinding。人生苦短，用它！少写一半代码。
++ 6.事件总线。LiveEventBus。
 
-```
-class WanHomeFragment : BaseFragment<FragmentWanHomeBinding, WanHomeViewModel>() {
-}
-```
+## 二、引用
 
-2. 创建ViewModel继承BaseViewModel
-
-```
-class WanHomeViewModel : BaseViewModel() {
-}
-```
-
-3. ViewModel和FragmentWanHomeBinding都在内部创建好了，剩下只需要关注自己业务的实现了。
-
----
-
-## 二、进阶
-
-> 1. ViewModel的创建
-
-BaseFragment定义了BaseViewModel的泛型, 页面的生命周期内只会被创建一次，默认使用SavedStateViewModelFactory创建对象。
-如果ViewModel需要访问Fragment参数，可以使用SavedState模块，SavedStateHandle 允许 ViewModel 访问相关 Fragment 或 Activity 的已保存状态和参数。
-使用方法为在ViewModel添加SavedStateHandle的构造就可以，SavedStateViewModelFactory在创建时会为他赋值。否则使用默认无参构造就行。
+> 1.依赖 根目录build.gradle添加jitpack仓库
 
 ```
-class HomeViewModel(private val savedStateHandle: SavedStateHandle) : BaseViewModel(savedStateHandle) {
-
-    val count: Int
-        get() = savedStateHandle["savedField"]
-}
-```
-
-如果页面想以别的姿势提供ViewModel，可以在页面中重写viewModelCreator(Class<*>)并返回ViewModel
-
-```
-    /**
-     * 以自己期望的方式创建ViewModel
-     */
-    override fun viewModelCreator(cls: Class<RepoSearchViewModel>): RepoSearchViewModel {
-        return RepoSearchViewModel(RepoServiceProvider.repoRepository)
-    }
-```
-
-> 2. ViewBinding的创建
-
-BaseFragment定义了ViewBinding的泛型，在创建好页面的布局文件xml后编译器就会自动生成对应的ViewBinding类，前提是在模块的build.gradle添加了ViewBinding和DataBinding支持,（这也是使用本库的前提）。
-
-```
-android {
-     buildFeatures {
-        viewBinding true
-        dataBinding true
+buildscript {
+    repositories {
+        ...
+        maven { url 'https://jitpack.io' }
     }
 }
 ```
 
-ViewBinding对象会通过BaseFragment内部已经集成的BindingAbility通过创建并绑定Fragment的生命周期，
-[这是关于Ability的介绍](./Ability)
-， 如果你认为反射的方式并不适合你，可以重写bindView(LayoutInflater,ViewGroup)
-方法手动创建。ViewBinding将会在onCreateView时创建，并在View销毁的时候解绑。 如果在xml中有定义名称为viewModel的属性申明，ViewBinding会自动为它赋值。
-
 ```
-    <data>
-        <variable
-            name="viewModel"
-            type="com.rongc.wan.ui.WanHomeViewModel" />
-    </data>
+dependencies {
+    // core
+    implementation "com.github.runnchild.Feature:feature:$latest_version"
+    
+    // RecyclerView/ViewPager2扩展能力，可选
+    implementation "com.github.runnchild.Feature:list:$latest_version" 
+    
+    // 简约Toolbar扩展能力，可选
+    implementation "com.github.runnchild.Feature:toolbar:$latest_version"
+    
+    // 低版本adapter兼容库，可选
+    implementation "com.github.runnchild.Feature:adaptercompat:$latest_version"
+    
+    // LiveEventBus，可选
+    implementation "com.github.runnchild.Feature:liveevent:$latest_version"
+}
 ```
 
-因此在onCreateView方法后就可以使用mBinding变量操作控件了。
+## 三、目录
 
+**1. Feature**
+
++ [Base](feature/readme/base.md)
++ [Ability](feature/readme/ability.md)
++ [Http](feature/readme/http.md)
++ [Network](feature/readme/network.md)
++ Status
+
+**2. List**
+
+**3. Toolbar**
+
+**4. LiveEvent**
+**5. 其他**
+
+## 四、鸣谢
+
+1.[BaseRecyclerViewAdapterHelper](https://github.com/CymChad/BaseRecyclerViewAdapterHelper)
+
+2.[SmartRefresh](https://github.com/scwang90/SmartRefreshLayout)
+
+3.[AndroidUtilCode](https://github.com/Blankj/AndroidUtilCode)
