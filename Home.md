@@ -66,7 +66,7 @@ android {
 ```
 
 ViewBinding对象会通过BaseFragment内部已经集成的BindingAbility通过创建并绑定Fragment的生命周期，
-[这是关于Ability的介绍](ability.md)
+[这是关于Ability的介绍](./ability.md)
 ， 如果你认为反射的方式并不适合你，可以重写bindView(LayoutInflater,ViewGroup)
 方法手动创建。ViewBinding将会在onCreateView时创建，并在View销毁的时候解绑。 如果在xml中有定义名称为viewModel的属性申明，ViewBinding会自动为它赋值。
 
