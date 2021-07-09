@@ -8,7 +8,7 @@
   如此的话是否还要有CommonListActivity/Fragment/Dialog？CommonListActivity该继承BaseListActivity还是CommonActivity？
 - 多层继承;
 
-[解决方案](../feature/readme/ability.md)： 采用横向扩展方式代替纵向扩展
+[解决方案](../Feature/Ability)： 采用横向扩展方式代替纵向扩展
 
 > 添加依赖
 
@@ -30,7 +30,7 @@ implementation "com.github.runnchild.Feature:adaptercompat:$latest_version"
 
 以demo中首页为例，看下如何优雅实现这个页面：
 
-![首页](https://github.com/runnchild/Feature/blob/develop/list/list.png)
+![首页](./list.png)
 > 1.页面解析：
 
 1. 顶部用ViewPager2实现的轮播图；
