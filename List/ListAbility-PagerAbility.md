@@ -315,8 +315,7 @@ class ProjectItemBinder : BaseItemBindingBinder<ItemProjectListBinding, ProjectL
 
 如此，整个页面的编写工作就结束了，运行效果
 
-![viewpager](List/viewpager.gif)
-![list](List/list.gif)
+![list](List/list.gif)  ![viewpager](List/viewpager.gif)
 
 ## 进阶用法(以ListAbility为例，Pager类似)
 
