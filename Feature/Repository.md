@@ -13,7 +13,7 @@
 4. 不要依赖数据库的变动通知虽然他有这个功能，因为可能数据库未更改而使得这个通知未派送。
 5. 不要直接分派来自网络请求的结果，因为违背了单一可信赖原则。在保存期间可能需要更改数据。
 
-![决策树](Feature/network-bound-resource.png)
+![决策树](../Feature/network-bound-resource.png)
 
 ```
 abstract class NetworkBoundResource<ResultType, RequestType> {
@@ -58,7 +58,7 @@ RequestType为Api返回的类型，ResultType为本地需要的类型。
 
 先看下官方推荐的架构图
 
-![architecture](Feature/final-architecture.png)
+![architecture](../Feature/final-architecture.png)
 
 可以看到，除了存储区（Repository），其他组件都仅依赖下一级各司其职。
 存储区依赖可以是本地数据库或者远程，相比无论数据是否有更新每次都从远程获取数据，使用本地数据或者在从远程获取最新数据期间使用本地缓存数据以缩减用户等待时间，然后在数据请求回来后更新到数据库以供下次使用，这无疑是更友好的做法。
