@@ -58,7 +58,7 @@ DefaultEmptyConfig.configEmptyDataBuilder {
 ```
 
 效果大致为
-![emptyView](emptyView.png)
+![emptyView](List/emptyView.png)
 
 当因网络未连接或不可用、接口返回空数据而造成页面为空时都会调用此方法，若此状态的空页面与上面配置的全局样式一致时可不另做处理， 否则重写setupEmptyView，并根据对应状态配置相关参数
 
