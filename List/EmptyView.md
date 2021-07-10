@@ -2,7 +2,7 @@
 
 当页面（特别时列表页面）的数据为空时，页面可能会一片空白，这很影响美观甚至影响功能正常使用。 所以一般会展示一个页面提示用户当前没数据是网络问题还是其他原因。
 
-List/PagerAbility支持当数据为空时自动展示空页面的能力，考虑到同个项目中的空页面UI可能一致或者大部分类似，
+[List/PagerAbility](ListAbility-PagerAbility)支持当数据为空时自动展示空页面的能力，考虑到同个项目中的空页面UI可能一致或者大部分类似，
 我们可以设置一个全局统一的空页面样式甚至是字体颜色、大小、间距等，如果某个页面要变更某些参数只需更改与全局样式不一样的参数。
 
 例如我们先配置全局的空页面：
@@ -66,7 +66,7 @@ DefaultEmptyConfig.configEmptyDataBuilder {
  override fun setupEmptyView(builder: EmptyBuilder) {
     // 需要改什么状态的空页面就覆写什么状态的EmptyBuilder，若不设置其他情况则使用默认配置
     builder.whenDataIsEmpty {
-        // 数据为空是
+        // 数据为空时
         icon {
             setImageResource(R.mipmap.ic_launcher)
         }

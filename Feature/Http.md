@@ -86,28 +86,4 @@ class WrapperResponseBodyConverter<T> internal constructor(private val mType: Ty
 class ServicesException(val code: Int, message: String?) : Exception(message)
 ```
 
-4. 定义数据源提供方。数据的本地缓存repoDb或者网络接口来源apiService，这些实例在同个模块中可能是相同的，所以可申明成单实例。
-
-```
-object WanServiceProvider {
-
-    // 数据库实例
-    val repoDb: GithubDb = Room
-        .databaseBuilder(Utils.getApp(), GithubDb::class.java, "github.db")
-        .fallbackToDestructiveMigration()
-        .build()
-
-    // Api接口实例
-    val apiService: WanService = WanHttpProvider().getService()
-
-    val repoDao: RepoDao
-        get() {
-            return repoDb.repoDao()
-        }
-
-    // 数据仓库，决定数据的来源。
-    val wanRepository = WanRepository()
-}
-```
-
 通过以上代码就完成项目基本网络配置，当接口发生业务上错误时，可根据ServicesException code或message处理错误逻辑。

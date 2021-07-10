@@ -20,7 +20,34 @@
 + 5.DataBinding/ViewBinding。人生苦短，用它！少写一半代码。
 + 6.事件总线。LiveEventBus。
 
-## 二、引用
+## 二、目录
+
+**1. Feature**
+
++ [Base](https://github.com/runnchild/Feature/wiki/Base)
++ [Ability](https://github.com/runnchild/Feature/wiki/Ability)
++ [Http](https://github.com/runnchild/Feature/wiki/Http)
++ [Repository](https://github.com/runnchild/Feature/wiki/Repository)
++ [Status](https://github.com/runnchild/Feature/wiki/Status)
+
+**2. List**
+
++ [List/PagerAbility](https://github.com/runnchild/Feature/wiki/ListAbility-PagerAbility)
++ [EmptyView](https://github.com/runnchild/Feature/wiki/EmptyView)
+
+**3. Toolbar**
+
++ [PsnToolbar](https://github.com/runnchild/Feature/wiki/PsnToolbar)
+
+**4. LiveEvent**
+
++ [liveBus](https://github.com/runnchild/Feature/wiki/LiveEvent)
+
+**5. 其他**
+
++ [Binding](https://github.com/runnchild/Feature/wiki/Binding)
+
+## 三、引用
 
 > 1.依赖 根目录build.gradle添加jitpack仓库
 
@@ -51,29 +78,6 @@ dependencies {
     implementation "com.github.runnchild.Feature:liveevent:$latest_version"
 }
 ```
-
-## 三、目录
-
-**1. Feature**
-
-+ [Base](https://github.com/runnchild/Feature/wiki/Base)
-+ [Ability](https://github.com/runnchild/Feature/wiki/Ability)
-+ [Http](https://github.com/runnchild/Feature/wiki/Http)
-+ [Repository](https://github.com/runnchild/Feature/wiki/Repository)
-+ Status
-
-**2. List**
-
-+ [EmptyView](https://github.com/runnchild/Feature/wiki/EmptyView)
-+ [List/PagerAbility](https://github.com/runnchild/Feature/wiki/ListAbility-PagerAbility)
-
-**3. Toolbar**
-
-+ [PsnToolbar](https://github.com/runnchild/Feature/wiki/PsnToolbar)
-
-**4. LiveEvent**
-
-**5. 其他**
 
 ## 四、鸣谢
 

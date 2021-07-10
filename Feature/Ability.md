@@ -74,7 +74,7 @@ class BindingAbility<B : ViewBinding> : IAbility {
 
 由于ViewBinding是基础功能，所以已在Base中加入，除此之外本库还提供了其他几中Ability以供不同情景下使用：
 
-1. [ListAbility/PagerAbility](../../list/readme.md)：带刷新和分页加载、空数据时显示空页面的列表/ViewPager2能力;
+1. [ListAbility/PagerAbility](ListAbility-PagerAbility)：带刷新和分页加载、空数据时显示空页面的列表/ViewPager2能力;
 2. [AbsProgressAbility](): 页面在耗时操作时显示进度弹窗，完成后关闭弹窗;
 3. [ToolbarAbility](PsnToolbar)：让页面拥有简约Toolbar的能力;
 4. 其他可自行扩展

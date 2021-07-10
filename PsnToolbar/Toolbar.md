@@ -5,7 +5,7 @@
 
 PsnToolbar就是这个简单的Toolbar，包含左侧返回键、中间标题、右边菜单以及状态栏和虚拟导航栏的简单设置。
 
-![toolbar](toobar.png)
+![toolbar](PsnToolbar/Toolbar)
 
 1.添加依赖
 
