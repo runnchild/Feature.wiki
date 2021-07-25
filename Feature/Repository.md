@@ -213,7 +213,28 @@ class RepoSearchFragment : BaseFragment<FragmentListBinding, RepoSearchViewModel
     }
 }
 ```
-
 4.
 
 注意：ApiService中定义的返回值类型为ApiResponse，是为了包含不同的请求结果。而订阅时为了及时观察到请求的状态，返回值被转化为Resource。更多请看[Status](Status)
+
+
+## 另：自3.0.2起，支持通过协程方式发起请求
+```
+class RepoViewModel : BaseViewModel() {
+    fun fetchData(): LiveData<Resource<String>> {
+        return launch {
+            repository.fetchData()
+        }
+    }
+}
+
+class XXFragment : BaseFragment() {
+    override fun onViewCreate(...) {
+        viewModel.fetchData().observe(this) { 
+            if (it.isSuccess) {
+                ...
+            }
+        }
+    }
+}
+```
